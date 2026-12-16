@@ -2,7 +2,6 @@ import { Heading } from "@/components/atoms/typography/Heading"
 import { BlurredBackground } from "@/components/organisms/blurred-background"
 import { Typography } from "@/components/atoms/typography/Typography"
 import { Image } from "@/components/atoms/media/Image"
-import { MembershipFormModal } from "./components/membership-form-modal"
 import { ReviewsSection } from "./components/reviews-section"
 import { FaqBlock } from "@/components/organisms/faq-block"
 import { SectionContainer } from "@/components/atoms/layout/SectionContainer"
@@ -54,6 +53,9 @@ export default async function BecomeMemberPage() {
                 <br />
                 But hear us out on why you should join us
               </h2>
+              <Typography className="mt-6 rounded-lg bg-amber-50 p-4 font-semibold text-amber-900">
+                Memberships are suspended for the moment.
+              </Typography>
             </div>
           </div>
         </div>
@@ -235,7 +237,7 @@ export default async function BecomeMemberPage() {
         <div>
           <PriceCard
             price={24}
-            cta={<MembershipFormModal />}
+            cta={<p className="text-center font-semibold">Memberships are suspended for the moment.</p>}
             legalInfo="It keeps the lights on and help us pays for all the little things that you need to run a nonprofit"
             benefits={[
               "Early access to event ticket",

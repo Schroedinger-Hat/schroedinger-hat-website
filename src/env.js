@@ -27,7 +27,6 @@ export const env = createEnv({
       .min(1)
       .optional()
       .refine(isRequiredInProduction, "STRIPE_WEBHOOK_SECRET is required in production"),
-    STRIPE_MEMBERSHIP_PRICE_ID: z.string().min(1),
     RESEND_API_KEY: z.string().min(1).optional(),
     EMAIL_OCTOPUS_API_KEY: z
       .string()
@@ -76,7 +75,6 @@ export const env = createEnv({
     VERCEL_ENV: process.env.VERCEL_ENV,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
-    STRIPE_MEMBERSHIP_PRICE_ID: process.env.STRIPE_MEMBERSHIP_PRICE_ID,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     EMAIL_OCTOPUS_API_KEY: process.env.EMAIL_OCTOPUS_API_KEY,
     EMAIL_OCTOPUS_LIST_ID: process.env.EMAIL_OCTOPUS_LIST_ID,
