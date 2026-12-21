@@ -13,7 +13,7 @@ export async function GET() {
     `*[_type == "blogPost"] | order(publishedAt desc) {
       title,
       slug,
-      content,
+      "content": content[!defined(markDefs[href match "*shop.schroedinger-hat.org*"][0])],
       publishedAt,
       excerpt,
       "authors": authors[]->{

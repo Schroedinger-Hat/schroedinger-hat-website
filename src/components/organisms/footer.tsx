@@ -29,7 +29,7 @@ export function Footer() {
               </Link>
             </div>
 
-            {/* Shop & Account Links */}
+            {/* Community Links */}
             <div className="space-y-3">
               <Link className="block text-sm hover:underline" href="https://ign.schroedinger-hat.org/">
                 <Paragraph className="m-0 text-sm">ImageGoNord</Paragraph>

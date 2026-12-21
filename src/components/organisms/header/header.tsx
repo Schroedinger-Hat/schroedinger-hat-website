@@ -165,15 +165,6 @@ export function Header({ eventCodes }: { eventCodes: EventCodesQueryResult }) {
                 </Accordion>
 
                 <SheetClose asChild>
-                  <Link
-                    href="https://shop.schroedinger-hat.org/"
-                    className="text-sm font-medium transition-colors hover:text-primary"
-                  >
-                    <Typography variant="navigationMobile">Merch</Typography>
-                  </Link>
-                </SheetClose>
-
-                <SheetClose asChild>
                   <Link href="/association/join">
                     <Button className="w-full">Join</Button>
                   </Link>
@@ -236,17 +227,6 @@ export function Header({ eventCodes }: { eventCodes: EventCodesQueryResult }) {
                   ))}
                 </ul>
               </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                className={navigationMenuTriggerStyle()}
-                href="https://shop.schroedinger-hat.org/"
-              >
-                <Typography as="span" variant="navigation">
-                  Merch
-                </Typography>
-              </NavigationMenuLink>
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>

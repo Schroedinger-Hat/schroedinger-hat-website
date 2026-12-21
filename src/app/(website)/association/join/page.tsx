@@ -8,7 +8,6 @@ import { SectionContainer } from "@/components/atoms/layout/SectionContainer"
 import { constructMetadata } from "@/lib/utils/metadata"
 
 // Images
-import perkBox from "@/images/membership/perk_box.svg"
 import perkEarlyAccess from "@/images/membership/perk_early_access.svg"
 import perkFood from "@/images/membership/perk_food.svg"
 import perkVote from "@/images/membership/perk_vote.svg"
@@ -64,7 +63,7 @@ export default async function BecomeMemberPage() {
       {/* Perks Desktop */}
       <SectionContainer size="wide" className="hidden space-y-4 md:block" notAnimated>
         {/* First row - stacks vertically on mobile */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <AnimatedSection className="flex flex-col justify-end rounded-lg bg-white p-6 md:h-[350px] md:p-8 md:pb-8 md:pl-16">
             <Typography variant="medium" className="text-slate-700">
               The membership is an optional paid subscription
@@ -91,27 +90,8 @@ export default async function BecomeMemberPage() {
               </div>
               <div className="col-span-1 flex text-white md:items-end md:justify-end md:text-right">
                 <Typography variant="lead" className="text-white">
-                  Early access to event ticket, news and merch drops
+                  Early access to event tickets and news
                 </Typography>
-              </div>
-            </div>
-          </AnimatedSection>
-
-          <AnimatedSection
-            delay={DURATION_TWO_FRAMES * 2}
-            className="rounded-xl bg-[#E67E22] p-6 md:h-[350px] md:p-8"
-          >
-            <div className="flex h-full flex-col md:justify-between">
-              <Typography variant="lead" className="mb-4 text-left text-white md:text-center">
-                Merch store discounts and free shipping!
-              </Typography>
-              <div className="flex-1">
-                <Image
-                  src={perkBox}
-                  alt="Early access"
-                  height={210}
-                  className="h-full w-full object-contain"
-                />
               </div>
             </div>
           </AnimatedSection>
@@ -120,7 +100,7 @@ export default async function BecomeMemberPage() {
         {/* Second row - stacks vertically on mobile */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-8">
           <AnimatedSection
-            delay={DURATION_TWO_FRAMES * 3}
+            delay={DURATION_TWO_FRAMES * 2}
             className="col-span-1 rounded-xl bg-[#DDA0DD] p-6 md:col-span-3 md:col-start-2 md:h-[350px] md:p-8"
           >
             <div className="flex h-full flex-row">
@@ -144,7 +124,7 @@ export default async function BecomeMemberPage() {
           </AnimatedSection>
 
           <AnimatedSection
-            delay={DURATION_TWO_FRAMES * 4}
+            delay={DURATION_TWO_FRAMES * 3}
             className="col-span-1 flex flex-col justify-between rounded-xl bg-[#B6D9A5] p-6 md:col-span-3 md:p-8"
           >
             <div className="mb-4">
@@ -182,18 +162,7 @@ export default async function BecomeMemberPage() {
             </div>
           </div>
           <Typography variant="lead" className="text-center text-white">
-            Early access to event ticket, news and merch drops
-          </Typography>
-        </div>
-
-        <div className="flex flex-col gap-4 rounded-xl bg-[#E67E22] p-6">
-          <div className="flex justify-center">
-            <div className="aspect-square w-1/2">
-              <Image src={perkBox} alt="Merch discounts" className="h-full w-full object-contain" />
-            </div>
-          </div>
-          <Typography variant="lead" className="text-center text-white">
-            Merch store discounts and free shipping!
+            Early access to event tickets and news
           </Typography>
         </div>
 
@@ -241,7 +210,6 @@ export default async function BecomeMemberPage() {
             legalInfo="It keeps the lights on and help us pays for all the little things that you need to run a nonprofit"
             benefits={[
               "Early access to event ticket",
-              "Merch store discounts",
               "Members only dinners",
               "Votations to drive our organization",
             ]}

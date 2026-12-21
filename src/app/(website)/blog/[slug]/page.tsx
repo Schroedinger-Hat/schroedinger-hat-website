@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = await sanityClient.fetch<BlogPostWithAuthors | null>(
     `*[_type == "blogPost" && slug.current == $slug][0]{
       title,
-      content,
+      "content": content[!defined(markDefs[href match "*shop.schroedinger-hat.org*"][0])],
       "authors": authors[]->{
         firstName,
         lastName
@@ -64,7 +64,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         asset,
         caption
       },
-      content,
+      "content": content[!defined(markDefs[href match "*shop.schroedinger-hat.org*"][0])],
       publishedAt,
       "authors": authors[]->{
         firstName,

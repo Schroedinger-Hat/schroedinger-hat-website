@@ -146,7 +146,7 @@ The welcome email is sent when `customer.subscription.updated` fires with `subsc
 - Personalised welcome greeting
 - Explanation of the two-step approval process (payment first, then review by association members)
 - Expectation on membership number delivery (manual, within weeks)
-- Links to events and shop
+- Links to events and activities
 
 **No renewal email** is sent on subsequent annual renewals — only the initial activation email exists today.
 

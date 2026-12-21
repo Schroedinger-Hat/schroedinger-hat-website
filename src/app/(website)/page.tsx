@@ -3,7 +3,6 @@ import { sanityClient } from "@/sanity/lib/client"
 import { urlFor } from "@/sanity/lib/image"
 import { ImageContent } from "@/components/organisms/image-content"
 import { StatBlocks } from "@/components/organisms/stat-block"
-import { CardSection } from "@/components/organisms/card-section"
 import { Heading } from "@/components/atoms/typography/Heading"
 import { TrackingCat } from "@/components/organisms/tracking-cat"
 import { BlurredBackground } from "@/components/organisms/blurred-background"
@@ -11,7 +10,6 @@ import type { Partner } from "@/sanity/sanity.types"
 
 // Images
 import team from "@/images/homepage/team.png"
-import shopCallout from "@/images/homepage/shop-callout.png"
 import imageGoNord from "@/images/homepage/imageGoNord.png"
 import osday from "@/images/homepage/osday.jpg"
 import { Typography } from "@/components/atoms/typography/Typography"
@@ -204,18 +202,6 @@ export default async function Home() {
               src: urlFor(partner.image).height(150).url(),
               alt: partner.description ?? "Supporter logo",
             }))}
-        />
-
-        {/* Inform user that we have on online shop where they can buy merch and t-shirts */}
-        <CardSection
-          className=""
-          topText="eCommerce"
-          title="Merch and T-Shirts"
-          subtitle="Wanna dress like a Schrödinger Hat fan? Visit our online shop where you can buy our merch and t-shirts."
-          ctaText="Visit Shop"
-          ctaHref="https://shop.schroedinger-hat.org/"
-          image={shopCallout}
-          variant="shop"
         />
       </SectionContainer>
     </main>
