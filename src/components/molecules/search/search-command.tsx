@@ -116,7 +116,7 @@ export function SearchCommand() {
                 >
                   <div className="flex flex-col py-1">
                     <span className="font-medium">{result.title}</span>
-                    {result.body && (
+                    {result.body && !/\b(shop|merch|merchandise)\b/i.test(result.body) && (
                       <span className="line-clamp-1 text-sm text-muted-foreground">{result.body}</span>
                     )}
                   </div>
