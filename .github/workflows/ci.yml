@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run archive security regression tests
+        run: node --test tests/*.test.mjs
+
       - name: Build Next app
         run: npm run build
 
