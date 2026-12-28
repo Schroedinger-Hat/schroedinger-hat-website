@@ -220,7 +220,7 @@ export default async function AboutUsPage() {
                 </Paragraph>
                 <Paragraph>
                   Membership requires a small fee to support our expenses and gives you back some perks like
-                  early access to tickets and discounts for our shop.
+                  early access to tickets and members only events.
                 </Paragraph>
                 <Link href="/association/join">
                   <Button className="mt-4">

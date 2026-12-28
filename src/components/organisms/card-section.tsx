@@ -7,7 +7,7 @@ import { Heading } from "@/components/atoms/typography/Heading"
 import { Paragraph } from "@/components/atoms/typography/Paragraph"
 import { Image } from "@/components/atoms/media/Image"
 
-type CardVariant = "primary" | "secondary" | "gradient" | "dark" | "shop"
+type CardVariant = "primary" | "secondary" | "gradient" | "dark"
 
 interface CardSectionProps {
   topText?: string
@@ -25,7 +25,6 @@ interface CardSectionProps {
 const variantStyles: Record<CardVariant, string> = {
   primary: "bg-[#6366f1]",
   secondary: "bg-[#3b82f6]",
-  shop: "bg-[#FFDBAF]",
   gradient: "bg-gradient-to-r from-blue-600 to-indigo-600",
   dark: "bg-gray-900",
 }
@@ -35,7 +34,6 @@ const textStyles: Record<CardVariant, string> = {
   secondary: "text-white",
   gradient: "text-white",
   dark: "text-white",
-  shop: "text-gray-900",
 }
 
 const textOpacityStyles: Record<CardVariant, string> = {
@@ -43,7 +41,6 @@ const textOpacityStyles: Record<CardVariant, string> = {
   secondary: "text-white/80",
   gradient: "text-white/80",
   dark: "text-white/80",
-  shop: "text-gray-900/80",
 }
 
 export function CardSection({
@@ -93,9 +90,7 @@ export function CardSection({
               href={ctaHref}
               className={cn(
                 "inline-flex h-12 items-center justify-center rounded-full px-8 text-lg font-medium shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gray-950 disabled:pointer-events-none disabled:opacity-50",
-                variant === "shop"
-                  ? "bg-gray-900 text-white hover:bg-gray-800"
-                  : "bg-white text-gray-900 hover:bg-gray-100",
+                "bg-white text-gray-900 hover:bg-gray-100",
               )}
             >
               {ctaText}
