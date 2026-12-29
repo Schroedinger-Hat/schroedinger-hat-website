@@ -2,7 +2,6 @@ import { getStripe, isStripeAvailable } from "@/lib/stripe"
 import { headers } from "next/headers"
 import type { Stripe } from "stripe"
 import { db } from "@/server/db"
-import { sendMembershipSignupEmail } from "@/server/email"
 import { env } from "@/env"
 
 export async function POST(req: Request) {
@@ -52,7 +51,6 @@ async function handleSubscriptionCreated(subscription: Stripe.Subscription) {
   const { customer } = subscription
   if (typeof customer !== "string") return
 
-  // Get the member to access their email and name
   await db.member.update({
     where: { stripeCustomerId: customer },
     data: {
@@ -63,27 +61,16 @@ async function handleSubscriptionCreated(subscription: Stripe.Subscription) {
 }
 
 async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
-  const { customer, status, metadata } = subscription
+  const { customer, status } = subscription
   if (typeof customer !== "string") return
 
   // Update member status based on subscription status
-  const member = await db.member.update({
+  await db.member.update({
     where: { stripeCustomerId: customer },
     data: {
       status: status === "active" ? "COMPLETED" : "PENDING",
     },
   })
-
-  if (status === "active") {
-    // Send welcome email
-    if (member.email) {
-      try {
-        await sendMembershipSignupEmail(member.name ?? "", member.email)
-      } catch (error) {
-        console.error("Failed to send welcome email:", error)
-      }
-    }
-  }
 }
 
 async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {

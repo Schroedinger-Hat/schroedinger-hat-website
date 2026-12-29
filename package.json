@@ -24,8 +24,7 @@
     "sanity:types": "cd src/sanity && sanity typegen generate",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "vercel-build": "prisma generate && prisma migrate deploy && next build",
-    "email:dev": "email dev --dir src/emails --port 3001"
+    "vercel-build": "prisma generate && prisma migrate deploy && next build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -38,8 +37,6 @@
     "@radix-ui/react-label": "^2.1.0",
     "@radix-ui/react-navigation-menu": "^1.2.1",
     "@radix-ui/react-slot": "^1.1.0",
-    "@react-email/components": "^0.0.31",
-    "@react-email/render": "^1.0.3",
     "@sanity/code-input": "^6.0.3",
     "@sanity/color-input": "^5.0.2",
     "@sanity/google-maps-input": "^4.2.0",
@@ -67,11 +64,9 @@
     "next-sanity": "^11.6.10",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-email": "^3.0.4",
     "react-hook-form": "^7.53.2",
     "react-is": "^19.2.1",
     "react-syntax-highlighter": "^15.6.1",
-    "resend": "^4.1.1",
     "sanity": "^4.20.3",
     "server-only": "^0.0.1",
     "stripe": "^17.3.1",
@@ -79,7 +74,6 @@
     "superjson": "^2.2.1",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
-    "uuid": "^11.0.5",
     "zod": "^3.23.8"
   },
   "devDependencies": {

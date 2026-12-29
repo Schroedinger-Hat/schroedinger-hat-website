@@ -1,28 +1,14 @@
-import { getStripe, isStripeAvailable } from "@/lib/stripe"
 import { Heading } from "@/components/atoms/typography/Heading"
 import { Paragraph } from "@/components/atoms/typography/Paragraph"
 import { CheckmarkBadge01Icon, UserMultipleIcon, WavingHand01Icon } from "hugeicons-react"
 import { SectionContainer } from "@/components/atoms/layout/SectionContainer"
 import { BlurredBackground } from "@/components/organisms/blurred-background"
 
-interface SuccessPageProps {
-  searchParams: Promise<{ session_id: string }>
-}
-
-export default async function SuccessPage({ searchParams }: SuccessPageProps) {
-  const { session_id: sessionId } = await searchParams
-
-  let customerEmail = ""
-  if (isStripeAvailable() && sessionId) {
-    const stripe = getStripe()
-    const session = await stripe.checkout.sessions.retrieve(sessionId)
-    customerEmail = session.customer_details?.email ?? ""
-  }
-
+export default function SuccessPage() {
   return (
     <main className="relative">
       <div className="absolute inset-0 overflow-hidden">
-        <h1>Success!</h1>
+        <h1>Memberships are suspended</h1>
       </div>
 
       {/* Header Section */}
@@ -40,14 +26,14 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
           <div className="flex flex-col items-center text-center">
             <div className="max-w-4xl">
               <Heading level={1} huge={true}>
-                Subscription completed!
+                Memberships are suspended
               </Heading>
             </div>
             <div className="max-w-2xl">
               <h2 className="text-[22px] font-normal text-slate-800">
-                Your request has been sent successfully!
+                New membership requests are no longer accepted.
                 <br />
-                What happens now?
+                This page is kept for historical reference.
               </h2>
             </div>
           </div>
@@ -66,12 +52,10 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
                 </div>
               </div>
               <Heading level={4} className="mb-2">
-                Confirmation
+                Email notifications
               </Heading>
               <Paragraph className="text-slate-800">
-                {customerEmail
-                  ? `We have sent a confirmation to ${customerEmail}`
-                  : "We will send you a confirmation email shortly"}
+                Membership confirmation emails are no longer sent by this website.
               </Paragraph>
             </div>
 
@@ -83,10 +67,10 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
                 </div>
               </div>
               <Heading level={4} className="mb-2">
-                Approval
+                Membership requests
               </Heading>
               <Paragraph className="text-slate-800">
-                The association members will approve your request.
+                The association is no longer processing new membership requests.
               </Paragraph>
             </div>
 
@@ -98,10 +82,10 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
                 </div>
               </div>
               <Heading level={4} className="mb-2">
-                Welcome
+                Community archive
               </Heading>
               <Paragraph className="text-slate-800">
-                You will receive your membership number in the next weeks.
+                You can still explore our open source projects and past events.
               </Paragraph>
             </div>
           </div>
